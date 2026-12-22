@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0B0C" />
+  <title>STUDYSPACE — Organização escolar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <section id="loginGate" class="login-gate"><div class="login-card"><div class="brand login-brand"><span class="brand-mark">S</span><span>STUDY<span class="brand-light">SPACE</span></span></div><div class="eyebrow">SEU ESPAÇO DE ESTUDOS</div><h1 id="authTitle">Entrar na sua conta<span class="lime">.</span></h1><p class="muted">Acesse sua organização escolar.</p><form id="authForm"><label class="stack-label">E-mail<input id="authEmail" type="email" required autocomplete="username" placeholder="seu@email.com"></label><label class="stack-label">Senha<input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"></label><p id="authError" class="auth-error" aria-live="polite"></p><button class="btn btn-primary auth-submit" type="submit">Entrar</button></form><button id="authToggle" class="auth-toggle" type="button">Ainda não tem conta? Criar conta</button><small class="auth-disclaimer">Sua sessão permanece ativa neste navegador. Seus dados e contas são armazenados localmente.</small></div></section>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="dashboard" aria-label="Studyspace início">
+        <span class="brand-mark">S</span><span>STUDY<span class="brand-light">SPACE</span></span>
+      </a>
+      <div class="side-label">ESPAÇO DE ESTUDOS</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Visão geral</button>
+        <div id="periodNav"></div>
+        <div class="side-label nav-spacer">PLANEJAMENTO</div>
+        <button class="nav-item" data-view="planner"><span class="nav-icon">◷</span> Planner de estudos</button>
+        <button class="nav-item" data-view="calendar"><span class="nav-icon">▦</span> Calendário</button>
+        <button class="nav-item" data-view="grades"><span class="nav-icon">▤</span> Planilha de notas</button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">▥</span> Study Analytics</button>
+        <button class="nav-item" data-view="focus"><span class="nav-icon">◉</span> Modo foco</button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span> Configurações</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-note"><span class="live-dot"></span> Dados salvos neste navegador</div>
+        <button class="nav-item" id="backupBtn"><span class="nav-icon">⇩</span> Exportar backup</button>
+        <label class="nav-item import-label"><span class="nav-icon">⇧</span> Importar backup<input type="file" id="importFile" accept="application/json" hidden></label>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb"><span>STUDYSPACE</span><b>/</b><strong id="pageCrumb">Visão geral</strong></div>
+        <div class="topbar-right"><span class="today-label" id="todayLabel"></span><div class="profile-wrap" id="profileWrap"><button class="profile-trigger" id="profileTrigger" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="profileAvatar">S</span><span class="profile-meta"><strong id="profileName">Minha conta</strong><small id="profileEmail">usuario@email.com</small></span><span class="profile-chevron">⌄</span></button><div class="profile-menu" id="profileMenu" hidden><div class="profile-menu-head"><strong id="menuProfileName">Minha conta</strong><small id="menuProfileEmail"></small></div><button type="button" id="switchAccountBtn">⇄　Trocar de conta</button><button type="button" class="logout-option" id="logoutBtn">↪　Sair da conta</button></div></div></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading">
+          <div><div class="eyebrow">SEU CENTRO DE COMANDO</div><h1>Bom estudo<span class="lime">.</span></h1><p class="muted">Organize seu ritmo. Acompanhe sua evolução.</p></div>
+          <button class="btn btn-primary" data-action="quick-add">＋ Novo conteúdo</button>
+        </div>
+        <div class="stats-grid" id="dashboardStats"></div>
+        <div class="dashboard-grid">
+          <article class="panel progress-panel">
+            <div class="panel-heading"><div><div class="eyebrow">VISÃO DO PERÍODO</div><h2>Seu progresso</h2></div><span class="panel-tag" id="overallPercent">0%</span></div>
+            <div class="big-progress"><div class="progress-track"><div class="progress-fill" id="overallBar"></div></div><div class="progress-caption"><span id="completedCaption">0 de 0 conteúdos concluídos</span><strong id="remainingCaption">0 restantes</strong></div></div>
+            <div class="trimester-progress" id="trimesterProgress"></div>
+          </article>
+          <article class="panel today-panel">
+            <div class="panel-heading"><div><div class="eyebrow">FOCO DE HOJE</div><h2>Próximas sessões</h2></div><button class="text-btn" data-view="planner">Ver planner ↗</button></div>
+            <div id="todaySessions" class="session-list"></div>
+          </article>
+          <article class="panel subjects-panel">
+            <div class="panel-heading"><div><div class="eyebrow">DISTRIBUIÇÃO</div><h2>Progresso por matéria</h2></div></div>
+            <div id="subjectProgress" class="subject-progress-list"></div>
+          </article>
+          <article class="panel getting-started">
+            <div class="eyebrow">COMECE POR AQUI</div><h2>Transforme conteúdo em rotina.</h2><p class="muted">Cadastre suas matérias e os assuntos que precisa estudar. Depois, configure sua disponibilidade e gere um planejamento.</p>
+            <div class="start-actions"><button class="btn btn-secondary" data-view="trimester" data-trimester="1">Cadastrar conteúdos</button><button class="btn btn-ghost" data-view="settings">Configurar horários →</button></div>
+          </article>
+          <article class="panel smart-insight"><div class="panel-heading"><div><div class="eyebrow">RECOMENDAÇÃO INTELIGENTE</div><h2>Seu próximo passo</h2></div><span class="panel-tag">ANÁLISE AUTOMÁTICA</span></div><p id="smartInsightText" class="muted">Analisando sua rotina...</p><button class="text-btn" id="smartInsightAction" data-view="planner">Abrir planejamento ↗</button></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-trimester">
+        <div class="page-heading">
+          <div><div class="eyebrow" id="trimesterEyebrow">ORGANIZAÇÃO ACADÊMICA</div><h1 id="trimesterTitle">Primeiro trimestre<span class="lime">.</span></h1><p class="muted">Cadastre e organize os conteúdos que fazem parte deste período.</p></div>
+          <button class="btn btn-primary" data-action="add-content">＋ Adicionar conteúdo</button>
+        </div>
+        <div class="trimester-tabs">
+          <button class="trim-tab active" data-trimester-tab="1">01 <span>Primeiro</span></button>
+          <button class="trim-tab" data-trimester-tab="2">02 <span>Segundo</span></button>
+          <button class="trim-tab" data-trimester-tab="3">03 <span>Terceiro</span></button>
+        </div>
+        <div class="content-toolbar">
+          <div class="filter-search"><span>⌕</span><input id="contentSearch" type="search" placeholder="Buscar conteúdo ou matéria..."></div>
+          <select id="subjectFilter" aria-label="Filtrar matéria"><option value="">Todas as matérias</option></select>
+          <select id="statusFilter" aria-label="Filtrar status"><option value="">Todos os status</option><option value="pending">Não iniciado</option><option value="doing">Em andamento</option><option value="done">Concluído</option></select>
+        </div>
+        <div class="trimester-summary" id="trimesterSummary"></div>
+        <div id="contentGroups" class="content-groups"></div>
+      </section>
+
+      <section class="page" id="page-planner">
+        <div class="page-heading"><div><div class="eyebrow">ROTINA INTELIGENTE</div><h1>Planner<span class="lime">.</span></h1><p class="muted">Uma distribuição realista dos seus conteúdos ao longo da semana.</p></div><button class="btn btn-primary" id="generatePlan">✦ Gerar planejamento</button></div>
+        <div class="planner-alert" id="plannerAlert" hidden></div>
+        <div class="planner-toolbar"><div class="view-switch"><button class="active" data-planner-filter="all">Todas</button><button data-planner-filter="pending">Pendentes</button><button data-planner-filter="done">Concluídas</button></div><button class="btn btn-secondary btn-small" id="clearPlan">Limpar planejamento</button></div>
+        <div id="plannerContent" class="planner-days"></div>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="page-heading"><div><div class="eyebrow">ACOMPANHE SUA ROTINA</div><h1>Calendário<span class="lime">.</span></h1><p class="muted">Visualize suas sessões e organize os próximos dias.</p></div><div class="calendar-controls"><button class="icon-btn" id="prevMonth">←</button><strong id="calendarMonth"></strong><button class="icon-btn" id="nextMonth">→</button></div></div>
+        <div class="panel calendar-panel"><div class="calendar-weekdays"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span></div><div class="calendar-grid" id="calendarGrid"></div></div>
+        <div class="panel selected-day-panel"><div class="panel-heading"><div><div class="eyebrow">AGENDA DO DIA</div><h2 id="selectedDateTitle">Selecione um dia</h2></div></div><div id="selectedDaySessions" class="session-list"></div></div>
+      </section>
+
+      <section class="page" id="page-grades">
+        <div class="page-heading"><div><div class="eyebrow">ACOMPANHAMENTO ACADÊMICO</div><h1>Planilha de notas<span class="lime">.</span></h1><p class="muted">Registre avaliações e acompanhe suas médias por período letivo.</p></div><button class="btn btn-primary" id="addGrade">＋ Nova avaliação</button></div>
+        <div class="trimester-tabs grade-tabs" id="gradeTabs"></div>
+        <div class="grade-toolbar"><label>Meta de média <input id="gradeGoal" type="number" min="0" max="10" step="0.1" value="6"></label><span class="muted small">A média é calculada usando os pesos das avaliações.</span></div>
+        <div id="gradeOverview" class="grade-overview"></div>
+        <div id="gradeSubjects" class="grade-subjects"></div>
+      </section>
+
+      <section class="page" id="page-analytics">
+        <div class="page-heading"><div><div class="eyebrow">DADOS E EVOLUÇÃO</div><h1>Study Analytics<span class="lime">.</span></h1><p class="muted">Entenda seus hábitos e acompanhe sua consistência.</p></div></div>
+        <div class="stats-grid" id="analyticsStats"></div>
+        <div class="dashboard-grid"><article class="panel"><div class="panel-heading"><div><div class="eyebrow">ÚLTIMOS 7 DIAS</div><h2>Tempo de estudo</h2></div></div><div id="weeklyStudyChart" class="analytics-bars"></div></article><article class="panel"><div class="panel-heading"><div><div class="eyebrow">DESEMPENHO</div><h2>Por matéria</h2></div></div><div id="analyticsSubjects" class="subject-progress-list"></div></article></div>
+      </section>
+      <section class="page" id="page-focus">
+        <div class="page-heading"><div><div class="eyebrow">SESSÃO SEM DISTRAÇÕES</div><h1>Modo foco<span class="lime">.</span></h1><p class="muted">Reserve um período para estudar com atenção total.</p></div></div>
+        <article class="panel focus-panel"><div class="eyebrow">CRONÔMETRO DE FOCO</div><div id="focusClock" class="focus-clock">25:00</div><div class="focus-presets"><button class="btn btn-secondary" data-focus-min="25">25 min</button><button class="btn btn-secondary" data-focus-min="45">45 min</button><button class="btn btn-secondary" data-focus-min="60">60 min</button></div><div class="focus-controls"><button class="btn btn-primary" id="focusStart">Iniciar foco</button><button class="btn btn-secondary" id="focusReset">Reiniciar</button></div><p class="muted small" id="focusStatus">Escolha uma duração e comece sua sessão.</p></article>
+      </section>
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><div class="eyebrow">PERSONALIZE SUA ROTINA</div><h1>Configurações<span class="lime">.</span></h1><p class="muted">Defina o período e a disponibilidade que o planner deverá respeitar.</p></div><button class="btn btn-primary" id="saveSettings">Salvar configurações</button></div>
+        <div class="settings-layout">
+          <article class="panel settings-panel"><div class="panel-heading"><div><div class="eyebrow">PERÍODO LETIVO</div><h2>Organização acadêmica</h2></div></div><label class="stack-label">Como deseja organizar seu ano letivo?<select id="periodType"><option value="semester">Semestres (2 períodos)</option><option value="bimester">Bimestres (4 períodos)</option><option value="trimester">Trimestres (3 períodos)</option><option value="quadrimester">Quadrimestres (3 períodos)</option></select><small class="field-hint">A escolha atualiza as seções de conteúdos e notas sem apagar registros anteriores.</small></label><div class="divider"></div><div class="panel-heading"><div><div class="eyebrow">DATAS DO PLANEJAMENTO</div><h2>Período de estudos</h2></div></div><div class="form-grid"><label>Data de início<input type="date" id="startDate"></label><label>Data final do planejamento<input type="date" id="endDate"></label></div><div class="divider"></div><div class="panel-heading"><div><div class="eyebrow">CARGA DE ESTUDOS</div><h2>Disponibilidade semanal</h2></div></div><p class="muted small">Informe quantas horas você consegue estudar em cada dia.</p><div id="availabilityFields" class="availability-fields"></div><div class="availability-total"><span>Total disponível por semana</span><strong id="weeklyTotal">0h</strong></div></article>
+          <article class="panel settings-panel"><div class="panel-heading"><div><div class="eyebrow">PREFERÊNCIAS</div><h2>Como planejar</h2></div></div><div class="preference-controls"><label class="stack-label">Idioma da plataforma<select id="languageSelect"><option value="pt-BR">Português</option><option value="en">English</option><option value="es">Español</option></select></label><label class="stack-label">Tema visual<select id="themeSelect"><option value="dark">Escuro (original)</option><option value="light">Claro</option><option value="system">Automático</option></select></label><label class="notification-toggle"><input type="checkbox" id="notificationsEnabled"> Receber lembretes de estudo neste navegador</label><small class="field-hint">As notificações dependem da permissão concedida pelo navegador.</small></div><div class="divider"></div><label class="stack-label">Duração máxima de uma sessão<div class="hours-input"><input id="sessionLength" type="number" min="0.25" step="0.25" value="1" inputmode="decimal" aria-describedby="sessionLengthHint"><span>horas</span></div><small id="sessionLengthHint" class="field-hint">Defina livremente a duração máxima de cada sessão (ex.: 1,5 = 1h30).</small></label><label class="stack-label">Intervalo entre revisões<select id="reviewInterval"><option value="3">A cada 3 dias</option><option value="5">A cada 5 dias</option><option value="7">A cada 7 dias</option><option value="0">Não incluir revisões</option></select></label><div class="settings-tip"><span class="tip-mark">✦</span><div><strong>Sobre o planejamento</strong><p>O gerador distribui primeiro os conteúdos mais urgentes e difíceis, respeitando seus minutos disponíveis em cada dia. Ele não altera seus conteúdos cadastrados.</p></div></div><div class="backup-card"><strong>Seus dados são locais</strong><p>O conteúdo fica salvo neste navegador. Exporte um backup regularmente para não perder seus registros.</p><button class="btn btn-secondary btn-small" id="settingsBackup">Exportar backup</button><div class="reset-zone"><strong>Zona de segurança</strong><p>Apague os dados deste perfil e restaure o STUDYSPACE ao estado inicial. Sua conta e senha serão mantidas.</p><button class="btn btn-danger btn-small" id="resetEverything" type="button">Resetar tudo</button></div></div></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="contentModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><div class="eyebrow">BIBLIOTECA DE CONTEÚDOS</div><h2 id="modalTitle">Novo conteúdo</h2></div><button class="icon-btn" data-close-modal aria-label="Fechar">×</button></div>
+      <form id="contentForm">
+        <input type="hidden" id="contentId">
+        <div class="form-grid"><label>Nome do conteúdo<input id="contentName" required maxlength="100" placeholder="Ex.: Funções do 1º grau"></label><label>Matéria<select id="contentSubject" required></select><small class="field-hint">Para cadastrar uma nova, escolha “＋ Adicionar nova matéria”.</small></label><label id="contentPeriodLabel">Período<select id="contentTrimester"></select></label><label>Dificuldade<select id="contentDifficulty"><option value="easy">Fácil</option><option value="medium" selected>Médio</option><option value="hard">Difícil</option></select></label><label>Prioridade<select id="contentPriority"><option value="low">Baixa</option><option value="medium" selected>Média</option><option value="high">Alta</option></select></label><label>Tempo estimado (minutos)<input id="contentMinutes" type="number" min="15" step="15" value="60" required></label><label>Data limite (opcional)<input id="contentDeadline" type="date"></label><label>Status<select id="contentStatus"><option value="pending">Não iniciado</option><option value="doing">Em andamento</option><option value="done">Concluído</option></select></label></div>
+        <label class="full-label">Descrição (opcional)<textarea id="contentDescription" rows="3" placeholder="Anotações sobre o que precisa estudar..."></textarea></label>
+        <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close-modal>Cancelar</button><button type="submit" class="btn btn-primary">Salvar conteúdo</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="gradeModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="gradeModalTitle">
+      <div class="modal-heading"><div><div class="eyebrow">PLANILHA DE NOTAS</div><h2 id="gradeModalTitle">Nova avaliação</h2></div><button class="icon-btn" data-close-grade aria-label="Fechar">×</button></div>
+      <form id="gradeForm"><input type="hidden" id="gradeId">
+        <div class="form-grid">
+          <label>Nome da avaliação<input id="gradeName" required maxlength="100" placeholder="Ex.: Prova 1"></label>
+          <label>Matéria<select id="gradeSubject" required></select><small class="field-hint">Escolha “＋ Adicionar nova matéria” para cadastrar.</small></label>
+          <label id="gradePeriodLabel">Período<select id="gradeSemester"></select></label>
+          <label>Tipo<select id="gradeType"><option>Prova</option><option>Trabalho</option><option>Atividade</option><option>Apresentação</option><option>Recuperação</option><option>Outro</option></select></label>
+          <label>Nota (0 a 10)<input id="gradeScore" type="number" min="0" max="10" step="0.1" required placeholder="Ex.: 8,5"></label>
+          <label>Peso<input id="gradeWeight" type="number" min="0.1" max="100" step="0.1" value="1" required></label>
+          <label>Data (opcional)<input id="gradeDate" type="date"></label>
+        </div>
+        <label class="full-label">Observação (opcional)<textarea id="gradeNote" rows="2" placeholder="Anotações sobre a avaliação..."></textarea></label>
+        <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close-grade>Cancelar</button><button type="submit" class="btn btn-primary">Salvar avaliação</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/app.js"></script>
+  <script src="js/features.js"></script>
+</body>
+</html>
